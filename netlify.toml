@@ -14,6 +14,13 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
+# JS/CSS are version-busted via ?v=N in the HTML, but keep them revalidating so a
+# forgotten bump can never strand users on stale scripts (e.g. the back-nav restore).
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
 [[headers]]
   for = "/*.webp"
   [headers.values]
