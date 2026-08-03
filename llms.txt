@@ -1,0 +1,37 @@
+# zzlab
+
+> zzlab is a software development studio based in Egypt that builds mobile apps, web platforms, and SaaS products for clients in the Gulf (UAE, Saudi Arabia, Qatar, Kuwait), the UK, the US, and Europe. It offers senior engineering at a fraction of Western agency cost, works in both English and Arabic, and overlaps the working day with the Gulf and Europe. Makers of kalamless, 3ndk, and nuss. Contact: hello@zzlab.dev
+
+## Services
+
+- [Mobile App Development](https://zzlab.dev/mobile-app-development/): Native and cross-platform iOS and Android apps, from idea to App Store and Google Play launch.
+- [Web Development](https://zzlab.dev/web-development/): Full-stack web apps, admin dashboards, and customer platforms with Next.js, TypeScript, and Node.js.
+- [SaaS Development](https://zzlab.dev/saas-development/): End-to-end SaaS products with authentication, subscription billing, multi-tenant architecture, and analytics.
+- [Hire Developers in Egypt](https://zzlab.dev/hire-developers-egypt/): Dedicated project teams or team augmentation with senior Egyptian engineers, bilingual and on your timezone.
+
+## Guides (blog)
+
+- [How Much Does It Cost to Build an App in Egypt?](https://zzlab.dev/blog/cost-to-build-an-app-in-egypt/): What drives app cost and why building in Egypt costs a fraction of Western agency rates.
+- [Hiring Dedicated Developers in Egypt for Gulf Companies](https://zzlab.dev/blog/hire-developers-in-egypt-for-gulf-companies/): Why Egypt fits GCC companies on timezone, working week, language, and cost.
+- [How to Choose a Software Development Company](https://zzlab.dev/blog/how-to-choose-a-software-development-company/): Questions to ask, engagement models, IP ownership, red flags, and vetting an offshore team.
+- [How to Outsource App Development Without Getting Burned](https://zzlab.dev/blog/how-to-outsource-app-development/): The real risks of outsourcing and how to de-risk each, with a pre-contract checklist.
+- [Offshore vs Nearshore vs In-House Development](https://zzlab.dev/blog/offshore-vs-nearshore-vs-in-house/): A decision guide across cost, speed, control, and risk.
+- [Egypt as a Nearshore Hub for Europe and the Gulf](https://zzlab.dev/blog/egypt-nearshore-software-development/): Timezone overlap, deep talent, cost, and the risks to manage.
+- [Software Development Rates by Region](https://zzlab.dev/blog/software-development-rates-egypt-vs-india/): How Egypt compares with India, Eastern Europe, and the Gulf on cost and value.
+- [How to Build an MVP](https://zzlab.dev/blog/how-to-build-an-mvp/): What an MVP is, how to scope features, and whether to build in-house or outsource.
+- [Native vs Cross-Platform App Development](https://zzlab.dev/blog/native-vs-cross-platform-app-development/): A decision guide on cost, performance, and when to choose each.
+
+## Case studies
+
+- [kalamless](https://zzlab.dev/case-studies/kalamless/): A bilingual, private-by-design charades party game for iOS and Android.
+- [3ndk](https://zzlab.dev/case-studies/3ndk/): A local shop-discovery marketplace app connecting buyers and sellers in Egypt.
+- [nuss](https://zzlab.dev/case-studies/nuss/): An Arabic-first AI writing workspace with transcription, document chat, and Quran search.
+
+## Arabic
+
+- [Arabic homepage](https://zzlab.dev/ar/): The full site is available in Arabic at /ar/, including all services and blog guides.
+
+## Contact
+
+- Email: hello@zzlab.dev
+- Sitemap: https://zzlab.dev/sitemap.xml
