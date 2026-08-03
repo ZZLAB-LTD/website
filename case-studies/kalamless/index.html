@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>kalamless: bilingual charades party game — zzlab case study</title>
+  <meta name="description" content="Case study: how zzlab built kalamless — a bilingual, private-by-design charades party game for iOS and Android with pass-and-play and local multiplayer.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="zzlab">
+  <meta name="theme-color" content="#f5f2ea">
+  <link rel="canonical" href="https://zzlab.dev/case-studies/kalamless/">
+  <link rel="alternate" hreflang="en" href="https://zzlab.dev/case-studies/kalamless/">
+  <link rel="alternate" hreflang="ar" href="https://zzlab.dev/ar/case-studies/kalamless/">
+  <link rel="alternate" hreflang="x-default" href="https://zzlab.dev/case-studies/kalamless/">
+  <meta property="og:title" content="kalamless Case Study — zzlab">
+  <meta property="og:description" content="How zzlab built kalamless — a bilingual, private-by-design charades party game.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://zzlab.dev/case-studies/kalamless/">
+  <meta property="og:image" content="https://zzlab.dev/images/kalamless-icon.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="zzlab">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="kalamless Case Study — zzlab">
+  <meta name="twitter:description" content="How zzlab built kalamless — a bilingual charades party game.">
+  <meta name="twitter:image" content="https://zzlab.dev/images/kalamless-icon.png">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Z4240MWQPP');
+  (function(){var g='G-Z4240MWQPP',done=false,ev=['pointerdown','keydown','scroll','touchstart'];function load(){if(done)return;done=true;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+g;document.head.appendChild(s);ev.forEach(function(e){removeEventListener(e,load)})}ev.forEach(function(e){addEventListener(e,load,{once:true,passive:true})});setTimeout(load,3500)})();
+</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://zzlab.dev/case-studies/kalamless/#webpage",
+        "url": "https://zzlab.dev/case-studies/kalamless/",
+        "name": "kalamless Case Study — zzlab",
+        "isPartOf": {"@id": "https://zzlab.dev/#website"},
+        "about": {"@id": "https://zzlab.dev/#organization"},
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type":"ListItem","position":1,"name":"Home","item":"https://zzlab.dev/"},
+          {"@type":"ListItem","position":2,"name":"Our Work","item":"https://zzlab.dev/#work"},
+          {"@type":"ListItem","position":3,"name":"kalamless","item":"https://zzlab.dev/case-studies/kalamless/"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="../../images/logo-nobg.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="../../images/logo-nobg-white.png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="../../images/app-icon.png">
+  <link rel="stylesheet" href="/assets/case.css?v=4">
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <a href="/" class="logo" aria-label="zzlab"><span class="mark"></span></a>
+      <div class="nav-right">
+        <a href="/ar/case-studies/kalamless/" class="lang-switch" hreflang="ar" aria-label="التبديل إلى العربية"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>العربية</a>
+        <a href="mailto:hello@zzlab.dev" class="btn btn-primary">Start a project</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <a href="/#work" class="back-link">← Back to zzlab</a>
+
+    <div class="hero">
+      <h1>Building kalamless — <span class="ital">charades, reinvented.</span></h1>
+      <div class="case-header">
+        <picture>
+          <source srcset="../../images/kalamless-icon.webp" type="image/webp">
+          <img src="../../images/kalamless-icon.png" alt="kalamless icon" width="56" height="56" loading="lazy" decoding="async">
+        </picture>
+        <div>
+          <p class="app-name">kalamless</p>
+          <p class="app-subtitle">بدون كلام</p>
+          <a href="https://apps.apple.com/app/id6784859836" target="_blank" rel="noopener">App Store</a>
+        </div>
+      </div>
+      <div class="store-row">
+        <a href="https://apps.apple.com/app/id6784859836" target="_blank" rel="noopener" aria-label="Download kalamless on the App Store">
+          <img src="../../images/app-store-badge.svg" alt="Download on the App Store" width="141" height="42" loading="lazy">
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=com.ibouzz.kalamless" target="_blank" rel="noopener" aria-label="Get kalamless on Google Play">
+          <img class="gp" src="../../images/google-play-badge.png" alt="Get it on Google Play" width="141" height="42" loading="lazy">
+        </a>
+      </div>
+    </div>
+
+    <section>
+      <p class="section-label">Overview</p>
+      <h2 class="section-title">A party game for the table — no words allowed.</h2>
+      <p class="section-desc">kalamless is a fast, funny charades game for family and friends — in Arabic and English. No pen, no paper, no setup. One player acts out a word while their team shouts guesses before the timer runs out, then the phone gets passed around. It's built for game nights, road trips, and gatherings.</p>
+      <p class="section-desc">We designed and built the entire product ourselves — the game design and word content, the interface and motion, the sounds and haptics, and the multiplayer backend.</p>
+      <div class="chips">
+        <span class="chip">Bilingual (AR / EN)</span>
+        <span class="chip">Pass &amp; play</span>
+        <span class="chip">Local multiplayer</span>
+        <span class="chip">9 categories</span>
+        <span class="chip">3 difficulty levels</span>
+        <span class="chip">No ads · No tracking</span>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-label">The challenge</p>
+      <h2 class="section-title">Bilingual to the core, and truly private.</h2>
+      <p class="section-desc">Most party games treat Arabic as an afterthought. kalamless is fully bilingual — players can switch between Arabic and English at any time, with big, colorful, easy-to-read cards designed to work beautifully in both directions.</p>
+      <p class="section-desc">It's also private by design: no accounts, no sign-up, no ads, and no analytics or third-party trackers. Preferences stay on the device, and multiplayer runs through a lightweight relay that passes messages between phones without storing anything.</p>
+    </section>
+
+    <section>
+      <p class="section-label">Under the hood</p>
+      <h2 class="section-title">One codebase, three platforms.</h2>
+      <p class="section-desc">kalamless is built with React Native and Expo, so a single codebase ships to iOS, Android, and the web. Gameplay stays fluid with native sound, haptics, and confetti, and a fingerprinted update pipeline lets us push fixes fast.</p>
+      <p class="section-desc">For playing together in a room, devices connect to a small real-time relay we operate — think of it as a switchboard that forwards game moves between players and keeps no record once the room ends.</p>
+    </section>
+
+    <section class="cta-section">
+      <p class="section-label">Your turn</p>
+      <h2 class="section-title">Want us to build your product?</h2>
+      <p class="section-desc">Tell us about your idea. We'll get back within 24 hours.</p>
+      <div class="cta-buttons">
+        <a href="mailto:hello@zzlab.dev" class="btn btn-primary">Start your project</a>
+        <a href="/" class="btn btn-primary" style="background:transparent;color:var(--text-secondary);border:1px solid var(--border)">Back to home</a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-left"><p>&copy; <script>document.write(new Date().getFullYear())</script> zzlab</p></div>
+      <div class="footer-nav">
+        <a href="/#build">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+      </div>
+      <p class="location">Egypt</p>
+    </div>
+  </footer>
+
+<script src="/assets/site.js?v=2" defer></script>
+</body>
+</html>
