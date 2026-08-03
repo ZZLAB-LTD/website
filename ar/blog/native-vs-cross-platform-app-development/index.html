@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الفرق بين تطبيقات native و cross-platform وأيهما تختار | zzlab</title>
+  <meta name="description" content="دليل عملي للفرق بين التطبيقات الأصلية والمتعددة المنصّات، Flutter مقابل React Native، التكلفة، الأداء، ومتى تختار كلاً منهما.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="zzlab">
+  <meta name="theme-color" content="#f4f1e9">
+  <link rel="canonical" href="https://zzlab.dev/ar/blog/native-vs-cross-platform-app-development/">
+  <link rel="alternate" hreflang="en" href="https://zzlab.dev/blog/native-vs-cross-platform-app-development/">
+  <link rel="alternate" hreflang="ar" href="https://zzlab.dev/ar/blog/native-vs-cross-platform-app-development/">
+  <link rel="alternate" hreflang="x-default" href="https://zzlab.dev/blog/native-vs-cross-platform-app-development/">
+  <meta property="og:title" content="الفرق بين تطبيقات native و cross-platform وأيهما تختار">
+  <meta property="og:description" content="دليل عملي للفرق بين التطبيقات الأصلية والمتعددة المنصّات، Flutter مقابل React Native، التكلفة، الأداء، ومتى تختار كلاً منهما.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://zzlab.dev/ar/blog/native-vs-cross-platform-app-development/">
+  <meta property="og:image" content="https://zzlab.dev/images/logo.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:site_name" content="zzlab">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="الفرق بين تطبيقات native و cross-platform وأيهما تختار">
+  <meta name="twitter:description" content="دليل عملي للفرق بين التطبيقات الأصلية والمتعددة المنصّات، Flutter مقابل React Native، التكلفة، الأداء، ومتى تختار كلاً منهما.">
+  <meta name="twitter:image" content="https://zzlab.dev/images/logo.png">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Z4240MWQPP');
+  (function(){var g='G-Z4240MWQPP',done=false,ev=['pointerdown','keydown','scroll','touchstart'];function load(){if(done)return;done=true;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+g;document.head.appendChild(s);ev.forEach(function(e){removeEventListener(e,load)})}ev.forEach(function(e){addEventListener(e,load,{once:true,passive:true})});setTimeout(load,3500)})();
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://zzlab.dev/ar/blog/native-vs-cross-platform-app-development/#article",
+      "headline": "الفرق بين تطبيقات native و cross-platform وأيهما تختار",
+      "description": "دليل عملي للفرق بين التطبيقات الأصلية والمتعددة المنصّات، Flutter مقابل React Native، التكلفة، الأداء، ومتى تختار كلاً منهما.",
+      "image": "https://zzlab.dev/images/logo.png",
+      "datePublished": "2026-07-30",
+      "dateModified": "2026-07-30",
+      "inLanguage": "ar",
+      "mainEntityOfPage": {
+        "@id": "https://zzlab.dev/ar/blog/native-vs-cross-platform-app-development/"
+      },
+      "author": {
+        "@id": "https://zzlab.dev/#organization"
+      },
+      "publisher": {
+        "@id": "https://zzlab.dev/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://zzlab.dev/ar/blog/#blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "الرئيسية",
+          "item": "https://zzlab.dev/ar/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "المدونة",
+          "item": "https://zzlab.dev/ar/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "الفرق بين تطبيقات native و cross-platform وأيهما تختار",
+          "item": "https://zzlab.dev/ar/blog/native-vs-cross-platform-app-development/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ما الفرق الجوهري بين التطبيقات الأصلية والمتعددة المنصّات؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "التطبيق الأصلي (native) يُبنى لكل نظام على حدة بلغته (Swift لـ iOS و Kotlin لـ Android)، بينما المتعدد المنصّات (cross-platform) يُبنى بقاعدة كود واحدة تعمل على النظامين معاً باستخدام إطار مثل Flutter أو React Native، ما يقلّل التكلفة والوقت."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل تطبيقات cross-platform أبطأ من الأصلية؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بالنسبة لمعظم تطبيقات الأعمال، الفرق في الأداء غير محسوس للمستخدم. يظهر الفارق فقط في الحالات القصوى مثل الألعاب، والرسوميات المكثّفة، والواقع المعزّز الثقيل، والحوسبة العالية على الجهاز."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "أيهما أوفر في التكلفة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "cross-platform أوفر عادةً في البناء الأولي لأنك تبني مرة واحدة بدل تطبيقين، والصيانة أيضاً موحّدة. native يقارب ضعف التكلفة لأنه يتطلب فريقين وقاعدتَي كود منفصلتين."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ما الفرق بين Flutter و React Native؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Flutter يستخدم لغة Dart ويرسم واجهته بنفسه فيعطي اتساقاً بصرياً عالياً، بينما React Native يستخدم JavaScript و React ويستفيد من نظام بيئي ضخم ومن مطوّري الويب. كلاهما ناضج، والاختيار غالباً يعتمد على خبرة الفريق."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "متى أحتاج تطبيقاً أصلياً (native) فعلاً؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "عندما يكون تطبيقك لعبة، أو يعتمد بكثافة على الكاميرا والواقع المعزّز، أو يتطلب أداءً عالياً جداً وحوسبة ثقيلة على الجهاز، أو له متطلبات أمنية وتنظيمية صارمة تفرض تكاملاً عميقاً مع النظام."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ما الفرق بين cross-platform والتطبيقات الهجينة (hybrid)؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "التطبيقات الهجينة القديمة مبنية بتقنيات الويب مغلّفة داخل حاوية، وأداؤها عادةً أضعف. أما cross-platform الحديثة مثل Flutter و React Native فتنتج واجهات وأداءً قريبين جداً من الأصلي، وليست صفحات ويب مغلّفة."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="icon" href="/images/logo-nobg.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/images/logo-nobg-white.png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="/images/app-icon.png">
+  <link rel="stylesheet" href="/assets/case.css?v=4">
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <a href="/ar/" class="logo" aria-label="zzlab"><span class="mark"></span></a>
+      <div class="nav-right">
+        <a href="/blog/native-vs-cross-platform-app-development/" class="lang-switch" hreflang="en" aria-label="Switch to English"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>English</a>
+        <a href="mailto:hello@zzlab.dev" class="btn btn-accent">ابدأ مشروعك</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <a href="/ar/blog/" class="back-link">&#8594; العودة إلى المدونة</a>
+
+    <article class="article">
+      <div class="hero" style="padding-bottom:16px">
+        <h1>الفرق بين تطبيقات native و cross-platform وأيهما تختار</h1>
+        <div class="article-meta"><span>دليل &middot; تحديث يوليو 2026</span></div>
+      </div>
+
+      <div class="prose">
+<p>عندما تقرّر بناء تطبيق للهاتف، يواجهك أول سؤال تقني حقيقي: هل تبني تطبيقاً <strong>أصلياً (native)</strong> لكل نظام على حدة، أم تطبيقاً <strong>متعدد المنصّات (cross-platform)</strong> بقاعدة كود واحدة تعمل على iOS و Android معاً؟ هذا القرار يؤثّر مباشرة على التكلفة، وسرعة الوصول للسوق، وسهولة الصيانة لسنوات قادمة. المشكلة أن معظم المحتوى العربي حول هذا الموضوع سطحي أو مترجم بشكل رديء، لذلك هدف هذا الدليل أن يكون الأوضح: تعريفات دقيقة، وعوامل قرار حقيقية، وتوصية صادقة بلا مبالغة.</p>
+
+<h2>التعريفات: native و cross-platform و hybrid</h2>
+<p>قبل المقارنة، لنتفق على المصطلحات لأنها كثيراً ما تُستخدم بشكل خاطئ.</p>
+<ul>
+<li><strong>التطبيقات الأصلية (native):</strong> تُبنى بلغة وأدوات النظام نفسه. لـ iOS تستخدم Swift، ولـ Android تستخدم Kotlin. النتيجة تطبيقان منفصلان، كلٌّ منهما مكتوب خصيصاً لمنصّته، ويصل مباشرة إلى كل إمكانيات الجهاز.</li>
+<li><strong>التطبيقات المتعددة المنصّات (cross-platform):</strong> تكتب قاعدة كود واحدة تُترجم إلى تطبيق يعمل على iOS و Android. أشهر إطارَي عمل هنا هما Flutter (من Google) و React Native (من Meta). هذه التطبيقات ليست صفحات ويب، بل تنتج واجهات وأداءً قريبين جداً من الأصلي.</li>
+<li><strong>التطبيقات الهجينة (hybrid):</strong> مصطلح أقدم يشير عادةً إلى تطبيقات مبنية بتقنيات الويب (HTML و CSS و JavaScript) مغلّفة داخل حاوية (مثل Cordova أو Ionic). هذه تختلف عن cross-platform الحديثة، وأداؤها عادةً أضعف لأنها تعمل داخل متصفّح مخفي.</li>
+</ul>
+<p>الخلط الشائع أن يُطلق على Flutter و React Native وصف "هجين"، وهذا غير دقيق. الأصح أن نسمّيها cross-platform، لأنها تصرّف واجهات حقيقية وليست صفحات ويب مغلّفة.</p>
+
+<h2>عوامل القرار الحقيقية</h2>
+<p>القرار الصحيح لا يُبنى على "أيهما أفضل تقنياً" في المطلق، بل على أربعة عوامل عملية.</p>
+<h3>التكلفة</h3>
+<p>هذا غالباً العامل الحاسم. مع native تبني تطبيقين منفصلين، ما يعني عادةً فريقين بخبرتين مختلفتين (Swift و Kotlin)، وتكلفة تقارب الضعف. مع cross-platform تبني مرة واحدة لتغطّي المنصّتين، فتنخفض تكلفة البناء الأولية بشكل ملموس. إذا أردت تقديراً واقعياً للأرقام في السياق المصري والخليجي، راجع دليلنا حول <a href="/ar/blog/cost-to-build-an-app-in-egypt/">تكلفة بناء تطبيق في مصر</a>.</p>
+<h3>سرعة الوصول للسوق</h3>
+<p>قاعدة كود واحدة تعني إطلاقاً أسرع على المنصّتين في وقت واحد. لأصحاب الشركات الناشئة الذين يحتاجون التحقق من فكرة أو إطلاق نسخة أولية (MVP)، يمنحك cross-platform ميزة زمنية واضحة.</p>
+<h3>الأداء</h3>
+<p>للغالبية العظمى من تطبيقات الأعمال (متاجر، حجوزات، خدمات، محتوى، لوحات تحكم)، الفرق في الأداء بين cross-platform الحديث و native غير محسوس عملياً للمستخدم. يظهر الفرق فقط في الحالات القصوى: الرسوميات المكثّفة، أو المعالجة اللحظية الثقيلة، أو التفاعل العميق مع عتاد الجهاز.</p>
+<h3>الصيانة على المدى الطويل</h3>
+<p>مع cross-platform تصلح الخطأ مرة واحدة وتحدّث ميزة واحدة لكلا النظامين. مع native تكرّر العمل مرتين. لكن انتبه: إذا اعتمد تطبيقك بكثافة على ميزات جديدة تصدرها Apple أو Google أولاً، فقد يتأخر دعمها في أُطر cross-platform قليلاً حتى تلحق بها.</p>
+
+<h2>متى يكون cross-platform الخيار الصحيح</h2>
+<p>بالنسبة لمعظم القرّاء، هذا هو الخيار الافتراضي المنطقي. اختره عندما:</p>
+<ul>
+<li>تبني تطبيق أعمال قياسياً: متجر، توصيل، حجوزات، عيادة، تعليم، خدمات، أو محتوى.</li>
+<li>تريد إطلاق MVP بسرعة والتحقق من السوق قبل الاستثمار الأكبر.</li>
+<li>ميزانيتك محدودة وتريد تغطية iOS و Android معاً دون مضاعفة التكلفة.</li>
+<li>تحتاج فريقاً واحداً أصغر للصيانة بدل فريقين.</li>
+</ul>
+<p>باختصار: إن لم يكن لديك سبب تقني قوي ومحدّد يدفعك نحو native، فالغالب أن cross-platform هو القرار الأصح مالياً وزمنياً.</p>
+
+<h2>متى يتفوّق native فعلاً</h2>
+<p>native ليس "الأفضل دائماً"، لكنه يتفوّق بوضوح في حالات محددة يستحق فيها دفع التكلفة المضاعفة:</p>
+<ul>
+<li><strong>الاستخدام المكثّف للكاميرا والواقع المعزّز (AR):</strong> التطبيقات التي تعتمد على معالجة الصورة اللحظية أو تجارب AR الثقيلة تستفيد من الوصول المباشر والمبكّر لواجهات النظام مثل ARKit و ARCore.</li>
+<li><strong>الألعاب والرسوميات عالية الأداء:</strong> الألعاب عادةً تُبنى بمحرّكات مخصّصة (مثل Unity)، وأي شيء يتطلب رسوميات لحظية معقّدة أنسب له native أو محرّك متخصّص.</li>
+<li><strong>الأداء العالي جداً والحوسبة الثقيلة على الجهاز:</strong> معالجة إشارات، أو ذكاء اصطناعي يعمل محلياً بكثافة، أو تفاعل دقيق جداً مع المستشعرات.</li>
+<li><strong>بعض التطبيقات الحسّاسة أمنياً:</strong> تطبيقات مصرفية أو حكومية معيّنة قد تفرض متطلبات أمان تتكامل بشكل أعمق وأسهل مع الأدوات الأصلية.</li>
+</ul>
+<p>لاحظ أن هذه حالات أقلّية. إن لم يقع تطبيقك ضمنها، فالأرجح أنك لا تحتاج native.</p>
+
+<h2>Flutter مقابل React Native: ملاحظة صادقة</h2>
+<p>إذا اخترت cross-platform، فالخياران الجدّيان هما Flutter و React Native. لا يوجد "فائز" مطلق، وكلاهما ناضج وقادر على بناء تطبيقات إنتاجية جادّة. الفرق العملي باختصار:</p>
+<ul>
+<li><strong>Flutter:</strong> يستخدم لغة Dart، ويرسم واجهته بنفسه، ما يعطي اتساقاً بصرياً عالياً بين المنصّات وأداءً سلساً في الرسوم. عادةً خيار ممتاز عندما تكون هوية الواجهة والحركة أولوية.</li>
+<li><strong>React Native:</strong> يستخدم JavaScript و React، ويستفيد من نظام بيئي ضخم ومن مطوّري الويب الحاليين. عادةً خيار عملي إذا كان فريقك أو منتجك متجذّراً في عالم JavaScript، أو تريد مشاركة منطق مع تطبيق ويب.</li>
+</ul>
+<p>القرار غالباً يعتمد على خبرة الفريق المتاح أكثر من تفوّق تقني حاسم لأحدهما. أي فريق محترف يستطيع تسليم تطبيق ممتاز بأيٍّ منهما.</p>
+
+<h2>مقارنة سريعة</h2>
+<table class="cost-table">
+<thead>
+<tr><th>العامل</th><th>native</th><th>cross-platform</th></tr>
+</thead>
+<tbody>
+<tr><td>تكلفة البناء الأولية</td><td>أعلى (تطبيقان)</td><td>أقل (قاعدة واحدة)</td></tr>
+<tr><td>سرعة الإطلاق</td><td>أبطأ عادةً</td><td>أسرع عادةً</td></tr>
+<tr><td>الأداء لتطبيقات الأعمال</td><td>ممتاز</td><td>ممتاز عملياً</td></tr>
+<tr><td>الأداء في الحالات القصوى</td><td>الأفضل</td><td>قد يقصر</td></tr>
+<tr><td>الصيانة</td><td>مضاعفة</td><td>موحّدة</td></tr>
+<tr><td>الوصول لأحدث ميزات النظام</td><td>فوري</td><td>قد يتأخر قليلاً</td></tr>
+</tbody>
+</table>
+
+<h2>إطار التوصية</h2>
+<p>لتبسيط القرار، اتّبع هذا التسلسل:</p>
+<ol>
+<li>هل تطبيقك لعبة، أو يعتمد بشكل جوهري على AR أو كاميرا مكثّفة أو حوسبة ثقيلة على الجهاز؟ إن نعم، ففكّر جدّياً في native.</li>
+<li>هل لديك متطلبات أمنية أو تنظيمية صارمة تفرض تكاملاً عميقاً مع النظام؟ إن نعم، ناقش native مع فريقك التقني.</li>
+<li>في ما عدا ذلك، وهو الغالب، ابدأ بـ cross-platform. ستوفّر في التكلفة والوقت، وتصل للمنصّتين معاً.</li>
+</ol>
+<p>هنا يأتي دور اختيار الفريق المناسب أكثر من إطار العمل نفسه. في <a href="/ar/mobile-app-development/">تطوير تطبيقات الهاتف</a> نبني عادةً بـ cross-platform للأعمال والـ MVP، وننتقل إلى native حين يتطلّب المشروع ذلك فعلاً، لا افتراضاً. وميزتنا الصريحة أن فريقاً هندسياً مصرياً بخبرة عالية يقدّم الجودة نفسها بتكلفة أقل من الوكالات الغربية، مع فارق توقيت مريح مع الخليج وأوروبا. إن كنت تفكّر في التنفيذ، يمكنك الاطّلاع على كيفية <a href="/ar/hire-developers-egypt/">توظيف مطوّرين في مصر</a>.</p>
+
+<h2>الخلاصة</h2>
+<p>لا يوجد جواب واحد يناسب الجميع، لكن هناك قاعدة عملية واضحة: معظم تطبيقات الأعمال والـ MVP يخدمها cross-platform بشكل أفضل من حيث التكلفة والوقت، بينما يبقى native خياراً مبرَّراً لفئة محدودة من التطبيقات ذات المتطلبات القصوى في الأداء أو الكاميرا أو الأمان. حدّد أين يقع مشروعك أولاً، ثم اختر الفريق الذي يستطيع تنفيذه بإتقان.</p>
+      </div>
+
+      <section style="padding-top:8px;border:none">
+      <p class="section-label">أسئلة وإجابات</p>
+      <h2 class="section-title">أسئلة شائعة</h2>
+      <div class="faq-list">
+        <details class="faq-item"><summary>ما الفرق الجوهري بين التطبيقات الأصلية والمتعددة المنصّات؟</summary><p>التطبيق الأصلي (native) يُبنى لكل نظام على حدة بلغته (Swift لـ iOS و Kotlin لـ Android)، بينما المتعدد المنصّات (cross-platform) يُبنى بقاعدة كود واحدة تعمل على النظامين معاً باستخدام إطار مثل Flutter أو React Native، ما يقلّل التكلفة والوقت.</p></details>
+        <details class="faq-item"><summary>هل تطبيقات cross-platform أبطأ من الأصلية؟</summary><p>بالنسبة لمعظم تطبيقات الأعمال، الفرق في الأداء غير محسوس للمستخدم. يظهر الفارق فقط في الحالات القصوى مثل الألعاب، والرسوميات المكثّفة، والواقع المعزّز الثقيل، والحوسبة العالية على الجهاز.</p></details>
+        <details class="faq-item"><summary>أيهما أوفر في التكلفة؟</summary><p>cross-platform أوفر عادةً في البناء الأولي لأنك تبني مرة واحدة بدل تطبيقين، والصيانة أيضاً موحّدة. native يقارب ضعف التكلفة لأنه يتطلب فريقين وقاعدتَي كود منفصلتين.</p></details>
+        <details class="faq-item"><summary>ما الفرق بين Flutter و React Native؟</summary><p>Flutter يستخدم لغة Dart ويرسم واجهته بنفسه فيعطي اتساقاً بصرياً عالياً، بينما React Native يستخدم JavaScript و React ويستفيد من نظام بيئي ضخم ومن مطوّري الويب. كلاهما ناضج، والاختيار غالباً يعتمد على خبرة الفريق.</p></details>
+        <details class="faq-item"><summary>متى أحتاج تطبيقاً أصلياً (native) فعلاً؟</summary><p>عندما يكون تطبيقك لعبة، أو يعتمد بكثافة على الكاميرا والواقع المعزّز، أو يتطلب أداءً عالياً جداً وحوسبة ثقيلة على الجهاز، أو له متطلبات أمنية وتنظيمية صارمة تفرض تكاملاً عميقاً مع النظام.</p></details>
+        <details class="faq-item"><summary>ما الفرق بين cross-platform والتطبيقات الهجينة (hybrid)؟</summary><p>التطبيقات الهجينة القديمة مبنية بتقنيات الويب مغلّفة داخل حاوية، وأداؤها عادةً أضعف. أما cross-platform الحديثة مثل Flutter و React Native فتنتج واجهات وأداءً قريبين جداً من الأصلي، وليست صفحات ويب مغلّفة.</p></details>
+      </div>
+      </section>
+
+      <div class="article-cta">
+        <h3>لديك مشروع في ذهنك؟</h3>
+        <p>أخبِرنا عن فكرتك، وسنعود إليك خلال 24 ساعة بنطاق واضح وتقدير ثابت للتكلفة.</p>
+        <a href="mailto:hello@zzlab.dev" class="btn btn-accent">احصل على تقدير مجاني</a>
+      </div>
+    </article>
+
+    <section>
+      <p class="section-label">خدمات ذات صلة</p>
+      <h2 class="section-title">كيف يساعدك zzlab.</h2>
+      <div class="tech-grid">
+        <a class="tech-card" href="/ar/mobile-app-development/"><h3>تطوير تطبيقات الموبايل</h3><p>تطبيقات iOS و Android أصلية ومتعددة المنصّات.</p></a>
+        <a class="tech-card" href="/ar/web-development/"><h3>تطوير الويب</h3><p>تطبيقات ويب ولوحات تحكّم ومنصّات قابلة للتوسّع.</p></a>
+        <a class="tech-card" href="/ar/saas-development/"><h3>تطوير SaaS</h3><p>منتجات SaaS متكاملة: تسجيل دخول وفوترة وبنية متعددة المستأجرين.</p></a>
+        <a class="tech-card" href="/ar/hire-developers-egypt/"><h3>وظّف مطوّرين</h3><p>مهندسون مصريون محترفون، على توقيتك.</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-left"><p>&copy; <script>document.write(new Date().getFullYear())</script> zzlab</p></div>
+      <div class="footer-nav">
+        <a href="/ar/#build">خدماتنا</a>
+        <a href="/ar/#work">أعمالنا</a>
+        <a href="/ar/blog/">المدونة</a>
+        <a href="/privacy-policy/">الخصوصية</a>
+        <a href="/terms/">الشروط</a>
+      </div>
+      <p class="location">مصر</p>
+    </div>
+  </footer>
+
+<script src="/assets/site.js?v=2" defer></script>
+</body>
+</html>
