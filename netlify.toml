@@ -45,3 +45,23 @@
   for = "/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Room invites: zzlab.dev/j/ABCD -> the join page, with the code left in the
+# URL for the page's own script to read.
+#
+# A rewrite (200), not a redirect (301/302). The path IS the payload here, so
+# it has to survive into the address bar — and when Universal Links are turned
+# on for this domain, Apple's AASA pattern will be `/j/*`, which only matches
+# what the user actually tapped. A redirect would move the URL out from under
+# both.
+[[redirects]]
+  from = "/j/*"
+  to = "/kalamless/join/index.html"
+  status = 200
+
+# An invite is good for one room for a few minutes, so it must never be served
+# from a cache that outlives it.
+[[headers]]
+  for = "/j/*"
+  [headers.values]
+    Cache-Control = "no-store"

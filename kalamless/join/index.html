@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join a kalamless room</title>
+  <meta name="description" content="Tap to join a kalamless room on your phone.">
+  <!-- An invite is for one room, for the next few minutes. Nothing here is
+       worth indexing, and a crawler following these would be asking the app
+       to join rooms that no longer exist. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F7F1E3">
+  <meta property="og:title" content="Come play kalamless">
+  <meta property="og:description" content="Tap to join the room.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="zzlab">
+  <meta property="og:image" content="https://zzlab.dev/images/kalamless-icon.png">
+  <link rel="icon" href="/images/logo-nobg.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/images/logo-nobg-white.png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="/images/app-icon.png">
+  <style>
+    /* Self-contained on purpose. This page is the first thing a friend who
+       has never heard of the app ever sees, it has one job, and it should not
+       wait on the stylesheet the rest of the site uses. */
+    :root {
+      --sand: #F7F1E3;
+      --ink: #2B2118;
+      --paper: #FFFFFF;
+      --pink: #FF3E7F;
+      --muted: #7A6C5D;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--sand);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                   "Helvetica Neue", Arial, sans-serif;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px 32px;
+      -webkit-text-size-adjust: 100%;
+    }
+    .card { width: 100%; max-width: 380px; text-align: center; }
+    .icon {
+      width: 96px; height: 96px;
+      border-radius: 22px;
+      border: 3px solid var(--ink);
+      box-shadow: 0 5px 0 var(--ink);
+      display: block; margin: 0 auto 20px;
+    }
+    h1 { font-size: 24px; line-height: 1.25; margin: 0 0 6px; font-weight: 800; }
+    .sub { font-size: 15px; color: var(--muted); margin: 0 0 22px; }
+    /* The code is the fallback that always works: every version of the app can
+       be opened and have four characters typed into it. So it is the biggest
+       thing on the page, and it is selectable. */
+    .code {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 40px; font-weight: 700; letter-spacing: 8px;
+      /* The tracking is on the right of each glyph, so without this the block
+         sits visibly left of centre. */
+      text-indent: 8px;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 0 5px 0 var(--ink);
+      padding: 14px 20px;
+      margin-bottom: 26px;
+      user-select: all; -webkit-user-select: all;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 17px 20px;
+      font-size: 17px; font-weight: 700;
+      color: var(--paper);
+      background: var(--pink);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 0 5px 0 var(--ink);
+      text-decoration: none;
+      margin-bottom: 26px;
+      cursor: pointer;
+      -webkit-appearance: none;
+      font-family: inherit;
+    }
+    .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
+    .stores { font-size: 14px; color: var(--muted); }
+    .badges {
+      display: flex; gap: 10px; justify-content: center; align-items: center;
+      margin-top: 10px; flex-wrap: wrap;
+    }
+    .badges img { height: 44px; width: auto; display: block; }
+    .badges img.gp { height: 62px; margin: -9px 0; } /* its own padding */
+    .lang {
+      margin-top: 28px; font-size: 14px;
+      color: var(--muted); background: none; border: 0;
+      text-decoration: underline; cursor: pointer; font-family: inherit;
+    }
+    [dir="rtl"] .code { letter-spacing: 8px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="icon" src="/images/kalamless-icon.png" alt="kalamless">
+    <h1 id="title">You're invited to play</h1>
+    <p class="sub" id="sub">Tap below to join the room.</p>
+
+    <div class="code" id="code">····</div>
+
+    <a class="btn" id="open" href="#">Open in kalamless</a>
+
+    <div class="stores">
+      <span id="noapp">Don't have the app yet?</span>
+      <div class="badges">
+        <a id="ios" href="https://apps.apple.com/app/id6784859836" rel="noopener">
+          <img src="/images/app-store-badge.svg" alt="Download on the App Store">
+        </a>
+        <a id="android" href="https://play.google.com/store/apps/details?id=com.ibouzz.kalamless" rel="noopener">
+          <img class="gp" src="/images/google-play-badge.png" alt="Get it on Google Play">
+        </a>
+      </div>
+    </div>
+
+    <button class="lang" id="lang" type="button">العربية</button>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var APP_SCHEME = 'kalamless';
+    var ANDROID_PKG = 'com.ibouzz.kalamless';
+    var PLAY = 'https://play.google.com/store/apps/details?id=' + ANDROID_PKG;
+
+    // Same alphabet and length the app and the relay agree on (no 0/O/1/I/L).
+    var ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    function validCode(c) {
+      if (!c || c.length !== 4) return false;
+      for (var i = 0; i < c.length; i++) {
+        if (ALPHABET.indexOf(c[i]) === -1) return false;
+      }
+      return true;
+    }
+
+    // /j/ABCD, or ?code=ABCD. The path form is what gets shared; the query
+    // form exists because it survives being pasted somewhere that mangles
+    // paths, and costs one line to support.
+    var params = new URLSearchParams(location.search);
+    var fromPath = location.pathname.split('/').filter(Boolean).pop() || '';
+    var code = (params.get('code') || fromPath || '').toUpperCase();
+
+    // Which game the room is playing, so the app can open the right one
+    // rather than guessing. Absent means charades, which is what every link
+    // shared before this existed meant.
+    var game = (params.get('g') || '').toLowerCase();
+    var deepLink =
+      APP_SCHEME + '://join/' + encodeURIComponent(code) +
+      (game ? '?g=' + encodeURIComponent(game) : '');
+
+    var ua = navigator.userAgent || '';
+    var isAndroid = /Android/i.test(ua);
+    var isIOS = /iPad|iPhone|iPod/.test(ua) ||
+      // iPadOS 13+ reports as a Mac; the touch point count gives it away.
+      (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+
+    var COPY = {
+      en: {
+        title: "You're invited to play",
+        sub: 'Tap below to join the room.',
+        open: 'Open in kalamless',
+        noapp: "Don't have the app yet?",
+        bad: 'That invite link looks incomplete',
+        badSub: 'Ask whoever sent it for the four-character room code, then open kalamless and enter it.',
+        other: 'العربية'
+      },
+      ar: {
+        title: 'معزوم تلعب معانا',
+        sub: 'دوس تحت عشان تدخل الأوضة.',
+        open: 'افتح في كلامِلِس',
+        noapp: 'لسه منزلتش التطبيق؟',
+        bad: 'لينك الدعوة ناقص',
+        badSub: 'اطلب من اللي باعتهولك كود الأوضة (٤ حروف)، وافتح التطبيق واكتبه.',
+        other: 'English'
+      }
+    };
+
+    var lang = /^ar\b/i.test(navigator.language || '') ? 'ar' : 'en';
+
+    var el = {
+      title: document.getElementById('title'),
+      sub: document.getElementById('sub'),
+      code: document.getElementById('code'),
+      open: document.getElementById('open'),
+      noapp: document.getElementById('noapp'),
+      lang: document.getElementById('lang'),
+      ios: document.getElementById('ios'),
+      android: document.getElementById('android')
+    };
+
+    function paint() {
+      var t = COPY[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      el.title.textContent = validCode(code) ? t.title : t.bad;
+      el.sub.textContent = validCode(code) ? t.sub : t.badSub;
+      el.open.textContent = t.open;
+      el.noapp.textContent = t.noapp;
+      el.lang.textContent = t.other;
+      document.title = t.title + ' — kalamless';
+    }
+
+    if (validCode(code)) {
+      el.code.textContent = code;
+      el.open.setAttribute('href', deepLink);
+    } else {
+      // No code, no button: an "Open in kalamless" that opens nothing useful
+      // is worse than no button, and the store links below are still the
+      // right thing for anyone who landed here by accident.
+      el.code.classList.add('hidden');
+      el.open.classList.add('hidden');
+    }
+
+    // Only show the store this phone can actually install from. A desktop
+    // visitor gets both, since we have no idea what they're holding.
+    if (isIOS) el.android.classList.add('hidden');
+    if (isAndroid) el.ios.classList.add('hidden');
+
+    el.lang.addEventListener('click', function () {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      paint();
+    });
+
+    paint();
+
+    // ---- opening the app -------------------------------------------------
+    //
+    // ANDROID gets sent straight through, because Chrome's intent: URL has a
+    // fallback built into it: app installed -> app opens; not installed ->
+    // the browser goes to Play on its own. Nothing can fail visibly, so there
+    // is no reason to make anyone tap twice.
+    //
+    // iOS does NOT get an automatic attempt, deliberately. Navigating to an
+    // unregistered custom scheme there puts up "Safari cannot open the page
+    // because the address is invalid" — and the people who would see that
+    // dialog are exactly the ones who don't have the app yet, which is the
+    // worst possible audience to show an error to. They get the page, and the
+    // button opens the app on a real tap, which always works. (When a build
+    // ships with Universal Links configured for this domain, iOS stops coming
+    // here at all for installed users: the system opens the app directly and
+    // this page becomes the fallback it was always meant to be.)
+    if (isAndroid && validCode(code)) {
+      var intent =
+        'intent://join/' + encodeURIComponent(code) +
+        (game ? '?g=' + encodeURIComponent(game) : '') +
+        '#Intent;scheme=' + APP_SCHEME +
+        ';package=' + ANDROID_PKG +
+        ';S.browser_fallback_url=' + encodeURIComponent(PLAY) +
+        ';end';
+      // `replace`, so the back button goes where the invite came from rather
+      // than bouncing through this page again.
+      location.replace(intent);
+    }
+  })();
+  </script>
+</body>
+</html>
