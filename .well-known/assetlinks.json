@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ibouzz.kalamless",
+      "sha256_cert_fingerprints": [
+        "CC:01:D1:F1:EB:2C:AD:AA:87:70:BD:FA:7D:B9:54:C7:45:63:81:76:48:FE:64:A7:AB:39:FF:4B:1C:21:9F:62"
+      ]
+    }
+  }
+]

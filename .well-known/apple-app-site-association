@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["F6YQUTPA29.com.ibouzz.kalamless"],
+        "components": [
+          {
+            "/": "/j/*",
+            "comment": "kalamless room invites"
+          }
+        ]
+      }
+    ]
+  }
+}

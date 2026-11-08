@@ -65,3 +65,23 @@
   for = "/j/*"
   [headers.values]
     Cache-Control = "no-store"
+
+# Universal Links / App Links verification files.
+#
+# The Apple one has NO file extension, so nothing can infer its type — and
+# Apple rejects it unless it is served as application/json. This header is the
+# whole reason Universal Links silently fail to verify on static hosts.
+#
+# Both must be served over https with a valid cert and NO redirect: Apple's CDN
+# and Google's verifier both refuse to follow one.
+[[headers]]
+  for = "/.well-known/apple-app-site-association"
+  [headers.values]
+    Content-Type = "application/json"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/.well-known/assetlinks.json"
+  [headers.values]
+    Content-Type = "application/json"
+    Cache-Control = "public, max-age=3600"
