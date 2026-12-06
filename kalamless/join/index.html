@@ -9,7 +9,7 @@
        worth indexing, and a crawler following these would be asking the app
        to join rooms that no longer exist. -->
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#F7F1E3">
+  <meta name="theme-color" content="#FFE9CF">
   <meta property="og:title" content="Come play kalamless">
   <meta property="og:description" content="Tap to join the room.">
   <meta property="og:type" content="website">
@@ -17,14 +17,28 @@
   <meta property="og:image" content="https://zzlab.dev/images/kalamless-icon.png">
   <link rel="icon" href="/images/logo-nobg.png" media="(prefers-color-scheme: light)">
   <link rel="icon" href="/images/logo-nobg-white.png" media="(prefers-color-scheme: dark)">
-  <link rel="apple-touch-icon" href="/images/app-icon.png">
+  <link rel="apple-touch-icon" href="/images/kalamless-icon-180.png">
+  <link rel="preload" href="/fonts/fredoka-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     /* Self-contained on purpose. This page is the first thing a friend who
        has never heard of the app ever sees, it has one job, and it should not
        wait on the stylesheet the rest of the site uses. */
+    /* The app's own type: Fredoka for Latin, Baloo Bhaijaan 2 for Arabic.
+       Baloo is limited to the Arabic range, so it only downloads when the
+       page is actually showing Arabic. */
+    @font-face { font-family: "Fredoka"; font-weight: 500; font-display: swap;
+      src: url(/fonts/fredoka-500-latin.woff2) format("woff2"); }
+    @font-face { font-family: "Fredoka"; font-weight: 700; font-display: swap;
+      src: url(/fonts/fredoka-700-latin.woff2) format("woff2"); }
+    @font-face { font-family: "Baloo Bhaijaan 2"; font-weight: 500; font-display: swap;
+      src: url(/fonts/baloo-bhaijaan2-500-arabic.woff2) format("woff2");
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Baloo Bhaijaan 2"; font-weight: 700; font-display: swap;
+      src: url(/fonts/baloo-bhaijaan2-700-arabic.woff2) format("woff2");
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
     :root {
-      --sand: #F7F1E3;
-      --ink: #2B2118;
+      --sand: #FFE9CF;
+      --ink: #1A1426;
       --paper: #FFFFFF;
       --pink: #FF3E7F;
       --muted: #7A6C5D;
@@ -34,8 +48,9 @@
     body {
       background: var(--sand);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-                   "Helvetica Neue", Arial, sans-serif;
+      font-family: "Fredoka", "Baloo Bhaijaan 2", -apple-system,
+                   BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-weight: 500;
       min-height: 100svh;
       display: flex;
       align-items: center;
@@ -51,18 +66,20 @@
       box-shadow: 0 5px 0 var(--ink);
       display: block; margin: 0 auto 20px;
     }
-    h1 { font-size: 24px; line-height: 1.25; margin: 0 0 6px; font-weight: 800; }
+    h1 { font-size: 24px; line-height: 1.25; margin: 0 0 6px; font-weight: 700; }
     .sub { font-size: 15px; color: var(--muted); margin: 0 0 22px; }
     /* The code is the fallback that always works: every version of the app can
        be opened and have four characters typed into it. So it is the biggest
        thing on the page, and it is selectable. */
     .code {
       display: inline-block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 40px; font-weight: 700; letter-spacing: 8px;
       /* The tracking is on the right of each glyph, so without this the block
          sits visibly left of centre. */
       text-indent: 8px;
+      /* The code is Latin even on the Arabic page; keep it LTR so the indent
+         stays on the side that balances the tracking. */
+      direction: ltr;
       background: var(--paper);
       border: 3px solid var(--ink);
       border-radius: 18px;
@@ -106,7 +123,7 @@
 </head>
 <body>
   <main class="card">
-    <img class="icon" src="/images/kalamless-icon.png" alt="kalamless">
+    <img class="icon" src="/images/kalamless-icon-512.png" alt="kalamless">
     <h1 id="title">You're invited to play</h1>
     <p class="sub" id="sub">Tap below to join the room.</p>
 
